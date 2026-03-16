@@ -15,6 +15,7 @@ import {
   writeFileSync,
   readdirSync,
   copyFileSync,
+  statSync,
   rmSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
@@ -113,6 +114,10 @@ export async function buildVariant(
     const files = readdirSync(sourceDir);
     for (const file of files) {
       const srcPath = join(sourceDir, file);
+
+      // Skip directories (e.g. assets/)
+      if (statSync(srcPath).isDirectory()) continue;
+
       const destPath = join(outDir, file);
 
       // Check if there's a file override for this file
@@ -131,8 +136,10 @@ export async function buildVariant(
       copyFileSync(srcPath, destPath);
     }
 
-    // Apply transformations to skill.md if it exists
-    const skillMdPath = join(outDir, "skill.md");
+    // Apply transformations to SKILL.md (or skill.md) if it exists
+    const skillMdPath = existsSync(join(outDir, "SKILL.md"))
+      ? join(outDir, "SKILL.md")
+      : join(outDir, "skill.md");
     if (existsSync(skillMdPath)) {
       let content = readFileSync(skillMdPath, "utf-8");
 
