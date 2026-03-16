@@ -1,0 +1,40 @@
+{
+  "name": "clawpub",
+  "version": "0.1.0",
+  "description": "Multi-hub deployment tool for OpenClaw skills",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "clawpub": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "openclaw",
+    "clawhub",
+    "skills",
+    "publish",
+    "cli"
+  ],
+  "author": "Wayy Research",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wayy-Research/clawpub.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}
