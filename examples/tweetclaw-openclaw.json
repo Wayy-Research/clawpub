@@ -1,0 +1,33 @@
+{
+  "skill": {
+    "name": "tweetclaw",
+    "source": "./dist/openclaw",
+    "slug": "tweetclaw"
+  },
+  "hubs": {
+    "clawhub": {
+      "enabled": true,
+      "registry": "https://clawhub.ai",
+      "tags": [
+        "latest",
+        "openclaw",
+        "twitter"
+      ]
+    },
+    "github": {
+      "enabled": true,
+      "owner": "xquik",
+      "repo": "tweetclaw",
+      "tagPrefix": "skill-v"
+    }
+  },
+  "reserve": {
+    "names": [
+      "tweetclaw",
+      "tweetclaw-x",
+      "tweetclaw-openclaw",
+      "x-tweetclaw",
+      "twitter-tweetclaw"
+    ]
+  }
+}
