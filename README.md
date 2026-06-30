@@ -73,6 +73,12 @@ Create `clawpub.json` in your project root:
 }
 ```
 
+For approval-gated social-account skills, keep the publish config explicit
+about the public package, registry tags, and reserved names. See
+[`examples/tweetclaw-openclaw.json`](examples/tweetclaw-openclaw.json) for a
+TweetClaw-style OpenClaw skill that publishes to ClawHub and GitHub releases
+while reserving common X/Twitter package names.
+
 ## Supported Hubs
 
 | Hub | Key | Method |
